@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+  # Every 3 days at 07:00 UTC (10:00 MSK): days of month 1, 4, 7, 10, ...
+  schedule:
+    - cron: '0 7 */3 * *'
 jobs:
   test:
     timeout-minutes: 60
@@ -35,3 +38,33 @@ jobs:
         name: allure-report
         path: allure-report/
         retention-days: 30
+  deploy:
+    # Publish the fresh report to GitHub Pages, replacing the previous one.
+    # Skipped for pull requests and when tests failed (needs): the last good
+    # report stays live instead of being overwritten by a broken run.
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - uses: actions/configure-pages@v4
+      with:
+        enablement: true
+    - uses: actions/download-artifact@v4
+      with:
+        name: allure-report
+        path: allure-report
+    - uses: actions/upload-pages-artifact@v3
+      with:
+        path: allure-report
+    - id: deployment
+      uses: actions/deploy-pages@v4
