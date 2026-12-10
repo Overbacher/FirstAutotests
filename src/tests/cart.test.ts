@@ -10,7 +10,7 @@ test.describe('Тесты работы корзины покупок', () => {
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
-        await loginPage.navigate('https://www.saucedemo.com');
+        await loginPage.navigate('/');
         await loginPage.login('standard_user', 'secret_sauce');
     });
 

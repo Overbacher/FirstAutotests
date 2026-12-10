@@ -12,6 +12,7 @@ export default class CartPage extends BasePage {
     async removeBackpackFromCart() {
         await expect(this.page.locator(this.removeBackpackButton)).toBeVisible();
         await this.page.click(this.removeBackpackButton);
+        await expect(this.page.locator(this.removeBackpackButton)).toBeHidden();
     }
 
     async clickCheckoutButton() {
