@@ -8,7 +8,7 @@ test.describe('Тесты входа на сайт', () => {
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
-        await loginPage.navigate('https://www.saucedemo.com');
+        await loginPage.navigate('/');
     });
 
     test('Успешный логин с стандартными логином и паролем', async ({ page }) => {
