@@ -4,6 +4,7 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:allure": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\" && playwright test && npm run allure:generate",
     "allure:generate": "allure generate ./allure-results -o ./allure-report --clean",
     "allure:open": "allure open ./allure-report"
   },
